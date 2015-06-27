@@ -133,7 +133,7 @@ Example:
 
 Displays the history of all the moves in the current game, using either PGN (Portable Game Notation) or algebraic notation.  The default format is algebraic.  If successful, the output is the word `OK` followed by a space, then the decimal number of moves in the history, followed by space-delimited moves themselves.
 
-Examples:
+Example:
 <pre>
     <b>new</b>
     OK
@@ -155,3 +155,18 @@ The last example shows what happens if you provide an invalid format specifier. 
 
 ***
 
+#### `legal [pgn | alg]`
+
+The output looks similar to that of `history`, but this command shows a list of all legal moves for the current player.  The output consists of the word `OK` followed by a space, followed by the decimal number of legal moves, followed by the space delimited moves themselves.  The option `pgn` selects Portable Game Notation format, and `alg` selects algebraic format.  The default is algebraic.
+
+Example:
+<pre>
+    <b>new</b>
+    OK
+    <b>legal</b>
+    OK 20 b1c3 b1a3 g1h3 g1f3 a2a3 a2a4 b2b3 b2b4 c2c3 c2c4 d2d3 d2d4 e2e3 e2e4 f2f3 f2f4 g2g3 g2g4 h2h3 h2h4
+    <b>legal pgn</b>
+    OK 20 Nc3 Na3 Nh3 Nf3 a3 a4 b3 b4 c3 c4 d3 d4 e3 e4 f3 f4 g3 g4 h3 h4
+    <b>legal alg</b>
+    OK 20 b1c3 b1a3 g1h3 g1f3 a2a3 a2a4 b2b3 b2b4 c2c3 c2c4 d2d3 d2d4 e2e3 e2e4 f2f3 f2f4 g2g3 g2g4 h2h3 h2h4
+</pre>
