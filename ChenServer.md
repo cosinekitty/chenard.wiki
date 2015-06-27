@@ -209,3 +209,66 @@ Example:
     <b>status</b>
     * rnbqkb1r/pppppppp/5n2/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 2 2
 </pre>
+
+***
+
+#### `new`
+
+Starts a new game.  The chess board is set to its initial configuration and any move history is erased.  The command outputs the line `OK`.
+
+Example:
+
+<pre>
+    <b>new</b>
+    OK
+</pre>
+
+***
+
+#### `status`
+
+Displays the current game status, followed by a space, followed by the game position expressed in [Forsyth–Edwards Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation).
+
+The game status is one of the following codes. (Note that these are the same codes used in a `[Result]` tag in a PGN file.)
+* `*` The game is still in progress (the game is not over).
+* `1-0` White has won the game.
+* `0-1` Black has won the game.
+* `1/2-1/2` The game has ended in a draw. 
+
+A draw may occur by [stalemate](https://en.wikipedia.org/wiki/Stalemate), [threefold repetition](https://en.wikipedia.org/wiki/Threefold_repetition), the [50-move rule](https://en.wikipedia.org/wiki/Fifty-move_rule), or if neither side has sufficient material to deliver a checkmate.  If the client software wishes to implement draw by agreement, it may do so in its user interface, but there is no need for ChenServer to be involved.
+
+Likewise, ChenServer has no concept of a player resigning.  Client software may implement that in its user interface without involving ChenServer in any way.
+
+Example (the "Fool's Mate" used to show example the game ending):
+<pre>
+    <b>new</b>
+    OK
+    <b>move e4 f6 Nc3 g5</b>
+    OK 4
+    <b>status</b>
+    * rnbqkbnr/ppppp2p/5p2/6p1/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq g6 0 3
+    <b>move Qh5</b>
+    OK 1
+    <b>status</b>
+    1-0 rnbqkbnr/ppppp2p/5p2/6pQ/4P3/2N5/PPPP1PPP/R1B1KBNR b KQkq - 1 3
+</pre>
+
+***
+
+#### `test m`
+
+Tests the given move _m_, expressed in either PGN or algebraic format, for legality.  If _m_ is a legal move, the output is of the form `OK`, followed by a space, then _m_ expressed in algebraic notation, then another space, then _m_ expressed in PGN.  Thus the `test` command can be used by client software to convert move notation from one form to another.
+
+If the move is illegal, the output is the single word `ILLEGAL`.
+
+Example:
+<pre>
+    <b>new</b>
+    OK
+    <b>test Nc3</b>
+    OK b1c3 Nc3
+    <b>test b1c3</b>
+    OK b1c3 Nc3
+    <b>test a1b1</b>
+    ILLEGAL
+</pre>
