@@ -257,7 +257,9 @@ Example (the "Fool's Mate" used to show example the game ending):
 
 #### `test m`
 
-Tests the given move _m_, expressed in either PGN or algebraic format, for legality.  If _m_ is a legal move, the output is of the form `OK`, followed by a space, then _m_ expressed in algebraic notation, then another space, then _m_ expressed in PGN.  Thus the `test` command can be used by client software to convert move notation from one form to another.
+Tests the given move _m_ (expressed in either PGN or algebraic format) for legality.  This command never changes the state of the game in any way.  
+
+If _m_ is a legal move, the output is of the form `OK`, followed by a space, then _m_ expressed in algebraic notation, then another space, then _m_ expressed in PGN.  Thus the `test` command can be used by client software to convert move notation from one form to another.
 
 If the move is illegal, the output is the single word `ILLEGAL`.
 
@@ -271,4 +273,31 @@ Example:
     OK b1c3 Nc3
     <b>test a1b1</b>
     ILLEGAL
+</pre>
+
+***
+
+#### `think millis`
+
+Uses the Chenard AI to choose and play a move in the current board position. This is one of the most important commands if you want your client software to allow people to play against a computer opponent.
+
+The _millis_ argument is an integer number of milliseconds in the range 1..300000 (which is the range from 0.001 seconds to 5 minutes) that specifies the maximum amount of time the AI is allowed to think.  In some cases the response will be almost instant regardless of the time specification. For example, the AI may know an opening move or it may see a forced checkmate and thus not need to think a long time.  A good value will be somewhere between 1000 to 5000 for a challenging game without having to wait too long on each turn.
+
+Your client program has total freedom of when and whether to use the `think` command. It must manage whether it wants the computer to play White, Black, neither, or both. Your client program may change its mind at any time simply by choosing to use the `think` command or not at any time.  ChenServer has no concept of White or Black "belonging" to either a human opponent or the computer; it simply does whatever it is told by the client program each time it is given a command.
+
+If the Chenard AI can find a legal move, it will choose the move it thinks is best and print `OK` followed by a space, followed by the move in algebraic notation, then another space, then the same move expressed in PGN.
+
+If there are no legal moves available (the game is over), the output will be `GAME_OVER`.
+
+Example:
+
+<pre>
+    <b>new</b>
+    OK
+    <b>move e4 f6 Nc3 g5</b>
+    OK 4
+    <b>think 1000</b>
+    OK d1h5 Qh5#
+    <b>think 1000</b>
+    GAME_OVER
 </pre>
