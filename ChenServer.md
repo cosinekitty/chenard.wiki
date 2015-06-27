@@ -17,7 +17,7 @@ The `-p` option communicates over the specified TCP port.  The `<port>` must be 
 
     chenserver -p <port>
 
-## A simple demo using the `-s` option
+## Demo #1: using the `-s` option
 
 Try opening a command prompt and running ``chenserver -s``.  You will see the program just sits there with a command prompt.  Enter the command ``new``, followed by the command ``status``.  You will see this:
 
@@ -67,5 +67,22 @@ For now, you can enter the ``exit`` command to quit out of ChenServer:
     C:\test&gt;
 </pre>
 
-## Running ChenServer using TCP
+## Demo #2: running ChenServer using TCP
+When you built the solution `chenard.sln`, in addition to `chenserver.exe`, it also created a sample client program called `chenclient.exe`.  This demo will require you to open up two command prompt windows at the same time.  It will be helpful to move and re-size the two command prompt windows so that they do not overlap.
 
+In the first window, enter the following command.  
+
+<pre>
+    C:\test&gt;<b>chenserver -p 1234</b>
+
+</pre>
+
+
+Windows Firewall may pop up a box telling you that the program is trying to access a port like the one shown below.  If so, allow it to have access (do not block).
+
+![Windows Firewall screen shot](image/windows_firewall.png)
+
+You may need to adjust the port number `1234` if something is already using it on your machine.
+
+<pre>
+</pre>
