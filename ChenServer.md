@@ -17,3 +17,12 @@ The `-p` option communicates over the specified TCP port.  The `<port>` must be 
 
     chenserver -p <port>
 
+## A simple demo using the `-s` option
+
+Try opening a command prompt and running ``chenserver -s``.  You will see the program just sits there with a command prompt.  Enter the command ``status``.  You will see something like the following:
+
+<pre>
+    16:19:32 C:\test&gt;<b>chenserver -s</b>
+    <b>status</b>
+    * rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+</pre>
