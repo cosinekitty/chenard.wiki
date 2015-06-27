@@ -102,7 +102,19 @@ The `chenserver.exe` program will also respond to simple HTTP requests on the sa
 
     http://localhost:1234/status
 
-Then try making a series of moves:
+Then try making a move:
 
-    http://localhost:1234/move+e4+e5+Nc3
+    http://localhost:1234/move+e4
+
+Notice that in a URL, you have to escape each space character as a `+`.
+
+## Complete command reference
+
+Here is the complete reference for the commands supported by ChenServer, along with the responses (including both success and failure cases).
+
+### `exit`
+
+Causes the server to exit.
+
+Response: `OK`
 
