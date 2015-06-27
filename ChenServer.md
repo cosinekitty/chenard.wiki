@@ -289,6 +289,8 @@ If the Chenard AI can find a legal move, it will choose the move it thinks is be
 
 If there are no legal moves available (the game is over), the output will be `GAME_OVER`.
 
+The `think` command will never resign, nor will it ever offer a draw.  It will always choose a move and make it on the board if possible.
+
 Example:
 
 <pre>
