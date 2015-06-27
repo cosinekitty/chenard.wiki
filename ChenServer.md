@@ -112,9 +112,46 @@ Notice that in a URL, you have to escape each space character as a `+`.
 
 Here is the complete reference for the commands supported by ChenServer, along with the responses (including both success and failure cases).
 
-### `exit`
+***
+
+#### `exit`
 
 Causes the server to exit.
 
-Response: `OK`
+Example:
+<pre>
+    <b>exit</b>
+    OK
+
+    C:\test&gt;
+</pre>
+
+
+***
+
+#### `history [pgn | alg]`
+
+Displays the history of all the moves in the current game, using either PGN (Portable Game Notation) or algebraic notation.  The default format is algebraic.  If successful, the output is the word `OK` followed by a space, then the decimal number of moves in the history, followed by space-delimited moves themselves.
+
+Examples:
+<pre>
+    <b>new</b>
+    OK
+    <b>history</b>
+    OK 0
+    <b>move e4 e5 Nc3 Nf6</b>
+    OK 4
+    <b>history</b>
+    OK 4 e2e4 e7e5 b1c3 g8f6
+    <b>history pgn</b>
+    OK 4 e4 e5 Nc3 Nf6
+    <b>history alg</b>
+    OK 4 e2e4 e7e5 b1c3 g8f6    
+    <b>history tuna</b>
+    BAD_FORMAT
+</pre>
+
+The last example shows what happens if you provide an invalid format specifier. Your program should interpret anything other than `OK` at the front of the response as indicator than an error occurred.
+
+***
 
