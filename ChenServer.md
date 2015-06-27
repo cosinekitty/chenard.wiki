@@ -1,4 +1,71 @@
 # ChenServer
 
-ChenServer is a version of the [[Chenard|Home]] chess engine that enables programmers to add chess functionality to any software that can communicate using a TCP socket.  ChenServer is written in C++11, currently builds using Visual Studio 2013, and runs on Windows, but it could be ported to other operating systems.
+## Introduction
+ChenServer is a version of the [[Chenard|Home]] chess engine that enables programmers to add chess functionality to any client software that can communicate using a TCP socket.  ChenServer is written in C++11, currently builds using Visual Studio 2013, and runs on Windows, but it could be ported to other operating systems.  The client software may communicate by sending an HTTP GET request or a very terse command on the TCP socket that is terminated by a single newline ('\n') character.
+
+## Building the code
+To build ChenServer, clone the [[Chenard repository|https://github.com/cosinekitty/chenard/]] from Github.  Use Visual Studio 2013 to open the solution file `chenard.sln`. For best performance, choose Build / Configuration Manager, select Release from the "Active solution configuraiton" pulldown, then Close.  Chose Build / Rebuild Solution.  When you are finished, there will be a directory called `Release` inside the directory where you cloned the Chenard repository. It will contain the executable `chenserver.exe`.  It is a good idea to copy `chenserver.exe` to some other directory where you can run it.
+
+## Running ChenServer
+There are two different ways to run ChenServer based on the command line parameters you give it.
+
+The `-s` option reads all commands from standard input and writes all responses to standard output:
+
+    chenserver -s
+
+The `-p` option communicates over the specified TCP port.  The `<port>` must be a valid port number in the range 1..65535.
+
+    chenserver -p <port>
+
+## A simple demo using the `-s` option
+
+Try opening a command prompt and running ``chenserver -s``.  You will see the program just sits there with a command prompt.  Enter the command ``new``, followed by the command ``status``.  You will see this:
+
+<pre>
+    C:\test&gt;<b>chenserver -s</b>
+    <b>new</b>
+    OK
+    <b>status</b>
+    * rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+</pre>
+
+The ``new`` command makes sure you are starting with a fresh chess game.  The ``status`` command shows an asterisk (`*`, which means the game is in progress) followed by the current state of the chess board in [Forsyth–Edwards Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) (FEN).
+
+You (meaning the program you write) can ask ChenServer for a list of all legal chess moves using the ``legal`` command:
+
+<pre>
+    <b>legal</b>
+    OK 20 b1c3 b1a3 g1h3 g1f3 a2a3 a2a4 b2b3 b2b4 c2c3 c2c4 d2d3 d2d4 e2e3 e2e4 f2f3 f2f4 g2g3 g2g4 h2h3 h2h4
+</pre>
+
+To make a move on the chess board, use the ``move`` command:
+
+<pre>
+    <b>move e2e4</b>
+    OK 1
+    <b>status</b>
+    * rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+</pre>
+
+You can ask the Chenard AI to decide on a move using the ``think`` command following by the maximum number of milliseconds it should spend thinking.
+
+<pre>
+    <b>think 1000</b>
+    OK e7e5 e5
+    <b>status</b>
+    * rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2
+</pre>
+
+For the convenience of your program, ChenServer's response to the ``think`` command includes both Long Algebraic Notation (LAN) and Portable Game Notation (PGN).  Both formats are available for every command in ChenServer.  For example, you can make the next move for White using either ``move b1c3`` or ``move Nc3``; both mean the same thing.  See the complete command documentation below for more details.
+
+For now, you can enter the ``exit`` command to quit out of ChenServer:
+
+<pre>
+    <b>exit</b>
+    OK
+
+    C:\test&gt;
+</pre>
+
+## Running ChenServer using TCP
 
