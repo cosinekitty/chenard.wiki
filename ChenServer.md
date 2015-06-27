@@ -159,6 +159,8 @@ The last example shows what happens if you provide an invalid format specifier. 
 
 The output looks similar to that of `history`, but this command shows a list of all legal moves for the current player.  The output consists of the word `OK` followed by a space, followed by the decimal number of legal moves, followed by the space delimited moves themselves.  The option `pgn` selects Portable Game Notation format, and `alg` selects algebraic format.  The default is algebraic.
 
+If there are no legal moves (for example, a player has been checkmated) the output will be `OK 0`.
+
 Example:
 <pre>
     <b>new</b>
@@ -169,4 +171,41 @@ Example:
     OK 20 Nc3 Na3 Nh3 Nf3 a3 a4 b3 b4 c3 c4 d3 d4 e3 e4 f3 f4 g3 g4 h3 h4
     <b>legal alg</b>
     OK 20 b1c3 b1a3 g1h3 g1f3 a2a3 a2a4 b2b3 b2b4 c2c3 c2c4 d2d3 d2d4 e2e3 e2e4 f2f3 f2f4 g2g3 g2g4 h2h3 h2h4
+</pre>
+
+***
+
+#### `move [m1 m2 m3 ...]`
+
+Makes zero or moves on the chess board.  Each move may be specified in either PGN or algebraic notation (automatically detected).  If any move in the sequence is illegal or invalid, an error message will be printed and the board will not be changed.  If the entire sequence of moves is legal, the output will be the word `OK`, then a space, followed by the number of moves that were made as a decimal number.
+
+To castle king-side, you can either algebraically indicate the king moving two squares toward the rook (`e1g1` for White, `e8g8` for Black) or you can use PGN notation `O-O` (capital letter O, not zero).
+
+To castle queen-side, use algebraic notation (`e1c1` for White, `e8c8` for Black) or the PGN notation `O-O-O`.
+
+To promote a pawn using algebraic notation, use the source and destination square followed by one of the following four letters to indicate which piece to promote it to:
+* `q` for queen
+* `r` for rook
+* `b` for bishop
+* `n` for knight
+For example, `e7e8q` will move a pawn from e7 to e8 and promote it to a queen.
+
+To capture _en passant_ using algebraic notation, just indicate the source and destination squares of the capturing pawn.  For example, if Black has just played pushed a pawn two squares to d5, and White has a pawn at e5, White may capture Black's pawn by playing `e5d4` (algebraic) or `exd4` (PGN).  In either format, ChenServer understands that the Black pawn is to be removed from the board.
+
+Example:
+<pre>
+    <b>new</b>
+    OK
+    <b>move e4</b>
+    OK 1
+    <b>status</b>
+    * rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+    <b>move g8f6 Nc3</b>
+    OK 2
+    <b>status</b>
+    * rnbqkb1r/pppppppp/5n2/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 2 2
+    <b>move Nc6 Bb2</b>
+    BAD_MOVE Bb2
+    <b>status</b>
+    * rnbqkb1r/pppppppp/5n2/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 2 2
 </pre>
