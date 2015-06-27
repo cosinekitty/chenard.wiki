@@ -84,5 +84,25 @@ Windows Firewall may pop up a box like the one shown below telling you that the 
 
 You may need to adjust the port number `1234` if something is already using it on your machine.
 
+Now switch to the second command prompt window and enter the following command:
+
 <pre>
+    C:\test&gt;<b>chenclient localhost 1234 "status"</b>
+    Resolved host 'DEVBOX.local' = 127.0.0.1
+    * rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+
+    C:\test&gt;
 </pre>
+
+The `chenclient.exe` program sends the `status` command to `chenserver.exe`, receives the response, prints it to the screen, and exits.  The `chenserver.exe` program will keep running.  You can try other commands from Demo #1.
+
+## Demo #3: Using ChenServer with HTTP requests
+
+The `chenserver.exe` program will also respond to simple HTTP requests on the same port, with some limitations.  While it is running, try opening the following link in your web browser.
+
+    http://localhost:1234/status
+
+Then try making a series of moves:
+
+    http://localhost:1234/move+e4+e5+Nc3
+
