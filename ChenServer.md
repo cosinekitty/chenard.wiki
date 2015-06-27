@@ -80,7 +80,7 @@ In the first window, enter the following command.
 
 Windows Firewall may pop up a box like the one shown below telling you that the program is trying to access a port.  If so, allow it to have access (do not block).
 
-![Windows Firewall](https://raw.githubusercontent.com/wiki/cosinekitty/chenard/image/windows_firewall.png 1082x541)
+![Windows Firewall](https://raw.githubusercontent.com/wiki/cosinekitty/chenard/image/windows_firewall.png)
 
 You may need to adjust the port number `1234` if something is already using it on your machine.
 
