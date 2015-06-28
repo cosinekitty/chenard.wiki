@@ -1,3 +1,26 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [ChenServer](#chenserver)
+  - [Building the code](#building-the-code)
+  - [Running ChenServer](#running-chenserver)
+  - [Demo #1: using the `-s` option](#demo-#1-using-the--s-option)
+  - [Demo #2: running ChenServer using TCP](#demo-#2-running-chenserver-using-tcp)
+  - [Demo #3: Using ChenServer with HTTP GET requests](#demo-#3-using-chenserver-with-http-get-requests)
+  - [Complete command reference](#complete-command-reference)
+      - [`exit`](#exit)
+      - [`history [pgn | alg]`](#history-pgn-%7C-alg)
+      - [`legal [pgn | alg]`](#legal-pgn-%7C-alg)
+      - [`move [m1 m2 m3 ...]`](#move-m1-m2-m3-)
+      - [`new`](#new)
+      - [`status`](#status)
+      - [`test m`](#test-m)
+      - [`think millis`](#think-millis)
+      - [`undo n`](#undo-n)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # ChenServer
 ChenServer is a version of the [[Chenard|Home]] chess engine that enables programmers to add chess functionality to any client software that can communicate using a TCP socket.  ChenServer is written in C++ and runs on Windows. Building ChenServer requires Visual Studio 2013 because of C++11 features and the use of WinSock for TCP/IP communication.  The client software may use ChenServer by sending an HTTP GET request, or via a terse TCP command terminated by a single newline character. 
 
