@@ -1,5 +1,5 @@
 # ChenServer
-ChenServer is a version of the [[Chenard|Home]] chess engine that enables programmers to add chess functionality to any client software that can communicate using a TCP socket.  ChenServer is written in C++ and runs on Windows. Building ChenServer requires Visual Studio 2013 because of C++11 features and the use of WinSock for TCP/IP communication.  The client software may use ChenServer by sending an HTTP GET request or via a terse command on the TCP socket that is terminated by a single newline ('\n') character. 
+ChenServer is a version of the [[Chenard|Home]] chess engine that enables programmers to add chess functionality to any client software that can communicate using a TCP socket.  ChenServer is written in C++ and runs on Windows. Building ChenServer requires Visual Studio 2013 because of C++11 features and the use of WinSock for TCP/IP communication.  The client software may use ChenServer by sending an HTTP GET request, or via a terse TCP command terminated by a single newline character. 
 
 The protocol is fully documented here. It is designed for simplicity, consistency, and ease of implementation for developers who want to write a chess-related program. ChenServer knows everything about the rules of chess, and even how to play chess, so your program doesn't need to!
 
