@@ -342,7 +342,7 @@ Example:
 
 Reverses the last _n_ turns on the chess board, where _n_ is an integer from 1 to the number of turns that have been played.  (I say _turns_ because _move_ usually means a pair of turns in chess.) You can use this option to allow a human player to take back an action he regrets.
 
-If the value of _n_ is not an integer, or it is outside the allowed range of values, the response message is `BAD_NUM_TURNS`.
+If the value of _n_ is not an integer, or it is outside the allowed range of values, the response message is `BAD_NUM_TURNS`. In this case the board is left unchanged.
 
 Otherwise, the last _n_ turns are rolled back and the response text is `OK`.
 
