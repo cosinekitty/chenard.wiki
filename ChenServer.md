@@ -204,7 +204,9 @@ Example:
 
 #### `move [m1 m2 m3 ...]`
 
-Makes zero or moves on the chess board.  Each move may be specified in either PGN or algebraic notation (automatically detected).  If any move in the sequence is illegal or invalid, an error message will be printed and the board will not be changed.  If the entire sequence of moves is legal, the output will be the word `OK`, then a space, followed by the number of moves that were made as a decimal number.
+Makes zero or moves on the chess board.  Each move may be specified in either PGN or algebraic notation (automatically detected).  
+
+This command guarantees an "all or nothing" approach.  If any move in the sequence is illegal or invalid, an error message will be printed and the board will not be changed:  the board will remain in the same state it was before the `move` command was received.  If the entire sequence of moves is legal, all the moves are made in the specified order on the board.  In this case the output will be the word `OK`, then a space, followed by the number of moves that were made as a decimal number.
 
 To castle king-side, you can either algebraically indicate the king moving two squares toward the rook (`e1g1` for White, `e8g8` for Black) or you can use PGN notation `O-O` (capital letter O, not zero).
 
