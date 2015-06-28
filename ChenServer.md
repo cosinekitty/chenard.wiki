@@ -58,7 +58,7 @@ You can ask the Chenard AI to decide on a move using the ``think`` command follo
 
 For the convenience of your program, ChenServer's response to the ``think`` command includes both Long Algebraic Notation (LAN) and Portable Game Notation (PGN).  Both formats are available for every command in ChenServer.  For example, you can make the next move for White using either ``move b1c3`` or ``move Nc3``; both mean the same thing.  See the complete command documentation below for more details.
 
-For now, you can enter the ``exit`` command to quit out of ChenServer:
+For now, you can use the ``exit`` command to quit out of ChenServer:
 
 <pre>
     <b>exit</b>
@@ -188,9 +188,12 @@ To promote a pawn using algebraic notation, use the source and destination squar
 * `r` for rook
 * `b` for bishop
 * `n` for knight
-For example, `e7e8q` will move a pawn from e7 to e8 and promote it to a queen.
 
-To capture _en passant_ using algebraic notation, just indicate the source and destination squares of the capturing pawn.  For example, if Black has just played pushed a pawn two squares to d5, and White has a pawn at e5, White may capture Black's pawn by playing `e5d4` (algebraic) or `exd4` (PGN).  In either format, ChenServer understands that the Black pawn is to be removed from the board.
+For example, `e7e8q` will move a pawn from e7 to e8 and promote it to a queen.  The equivalent PGN notation for this move is `e8=Q`.
+
+To capture [_en passant_](https://en.wikipedia.org/wiki/En_passant) using algebraic notation, just indicate the source and destination squares of the capturing pawn.  For example, if Black has just moved a pawn two squares from d7 to d5, and White has a pawn at e5, White may capture Black's pawn by playing `e5d4` (algebraic) or `exd4` (PGN).  In either format, ChenServer understands that the Black pawn at d5 is to be removed from the board, even though the target square is d4.
+
+When using PGN to submit a move that causes check, the suffix `+` is optional. Likewise, `#` is optional for any move that causes checkmate. The move will be recognized and accepted with or without these suffixes.
 
 Example:
 <pre>
