@@ -29,7 +29,7 @@ Try opening a command prompt and running ``chenserver -s``.  You will see the pr
 
 The ``new`` command makes sure you are starting with a fresh chess game.  The ``status`` command shows an asterisk (`*`, which means the game is in progress) followed by the current state of the chess board in [Forsyth–Edwards Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) (FEN).
 
-You (meaning the program you write) can ask ChenServer for a list of all legal chess moves using the ``legal`` command:
+You (or a program you write) can ask ChenServer for a list of all legal chess moves using the ``legal`` command:
 
 <pre>
     <b>legal</b>
