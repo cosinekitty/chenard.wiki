@@ -77,7 +77,7 @@ You can ask the Chenard AI to decide on a move using the ``think`` command follo
     * rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2
 </pre>
 
-For the convenience of your program, ChenServer's response to the ``think`` command includes both Long Algebraic Notation (LAN) and Portable Game Notation (PGN).  Both formats are available for every command in ChenServer.  For example, you can make the next move for White using either ``move b1c3`` or ``move Nc3``; both mean the same thing.  See the complete command documentation below for more details.
+For the convenience of your program, ChenServer's response to the ``think`` command includes both simple algebraic notation and Portable Game Notation (PGN).  Both formats are available for every command in ChenServer.  For example, you can make the next move for White using either ``move b1c3`` or ``move Nc3`` &mdash; both mean the same thing.  See the [complete command reference](#complete-command-reference) for more details.
 
 For now, you can use the ``exit`` command to quit out of ChenServer:
 
@@ -158,7 +158,7 @@ Example:
 
 #### `history [pgn | alg]`
 
-Displays the history of all the moves in the current game, using either PGN (Portable Game Notation) or algebraic notation.  The default format is algebraic.  If successful, the output is the word `OK` followed by a space, then the decimal number of moves in the history, followed by space-delimited moves themselves.
+Displays the history of all the moves in the current game, using either PGN (Portable Game Notation) or algebraic notation.  The default format is algebraic.  If successful, the output is the word `OK` followed by a space, then the decimal number of moves in the history, followed by the space-delimited moves themselves.
 
 Example:
 <pre>
