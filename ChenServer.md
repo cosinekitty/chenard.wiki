@@ -40,7 +40,7 @@ The `-p` option communicates over the specified TCP port.  The `<port>` must be 
 
 ## Demo #1: using the `-s` option
 
-Try opening a command prompt and running ``chenserver -s``.  You will see the program just sits there with a command prompt.  Enter the command ``new``, followed by the command ``status``.  You will see this:
+Try opening a command prompt and running ``chenserver -s``.  You will see the program just sit there with a command prompt.  Enter the command ``new``, followed by the command ``status``.  You will see this:
 
 <pre>
     C:\test&gt;<b>chenserver -s</b>
