@@ -246,7 +246,7 @@ A draw may occur by [stalemate](https://en.wikipedia.org/wiki/Stalemate), [three
 
 Likewise, ChenServer has no concept of a player resigning.  Client software may implement that in its user interface without involving ChenServer in any way.
 
-Example (the "Fool's Mate" used to show an example of the game ending):
+Example (note the contrived checkmate):
 <pre>
     <b>new</b>
     OK
