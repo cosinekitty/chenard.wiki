@@ -242,7 +242,7 @@ The game status is one of the following codes. (Note that these are the same cod
 * `0-1` Black has won the game.
 * `1/2-1/2` The game has ended in a draw. 
 
-A draw may occur by [stalemate](https://en.wikipedia.org/wiki/Stalemate), [threefold repetition](https://en.wikipedia.org/wiki/Threefold_repetition), the [50-move rule](https://en.wikipedia.org/wiki/Fifty-move_rule), or if neither side has sufficient material to deliver a checkmate.  If the client software wishes to implement draw by agreement, it may do so in its user interface, but there is no need for ChenServer to be involved.
+A draw may occur by [stalemate](https://en.wikipedia.org/wiki/Stalemate), [threefold repetition](https://en.wikipedia.org/wiki/Threefold_repetition), the [50-move rule](https://en.wikipedia.org/wiki/Fifty-move_rule), or when neither side has sufficient material to deliver a checkmate.  If the client software wishes to implement draw by agreement, it may do so in its user interface, but there is no need for ChenServer to be involved.
 
 Likewise, ChenServer has no concept of a player resigning.  Client software may implement that in its user interface without involving ChenServer in any way.
 
