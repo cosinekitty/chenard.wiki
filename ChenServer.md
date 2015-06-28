@@ -113,7 +113,7 @@ Now switch to the second command prompt window and enter the following command:
     * rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 
     C:\test&gt;<b>chenclient localhost 1234 "move e4"</b>
-    Resolved host 'DEVELOPER-PC.Orlando.local' = 127.0.0.1
+    Resolved host 'DEVBOX.local' = 127.0.0.1
     OK 1
 
     C:\test&gt;
