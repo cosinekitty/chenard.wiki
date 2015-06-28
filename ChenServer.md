@@ -306,3 +306,34 @@ Example:
     <b>think 1000</b>
     GAME_OVER
 </pre>
+
+***
+
+#### `undo n`
+
+Reverses the last _n_ turns on the chess board, where _n_ is an integer from 1 to the number of turns that have been played.  (I say _turns_ because _move_ usually means a pair of turns in chess.) You can use this option to allow a human player to take back an action he regrets.
+
+If the value of _n_ is not an integer, or it is outside the allowed range of values, the response message is `BAD_NUM_TURNS`.
+
+Otherwise, the last _n_ turns are rolled back and the response text is `OK`.
+
+Example:
+
+<pre>
+    <b>new</b>
+    OK
+    <b>move d4 d5 c4</b>
+    OK 3
+    <b>history</b>
+    OK 3 d2d4 d7d5 c2c4
+    <b>undo 1</b>
+    OK
+    <b>history</b>
+    OK 2 d2d4 d7d5
+    <b>undo 2</b>
+    OK
+    <b>history</b>
+    OK 0
+    <b>undo 1</b>
+    BAD_NUM_TURNS
+</pre>
