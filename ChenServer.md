@@ -8,9 +8,9 @@ ChenServer is written in C++ and runs on Windows. Building ChenServer requires V
 
 - [Building the code](#building-the-code)
 - [Running ChenServer](#running-chenserver)
-- [Demo #1: using the `-s` option](#demo-#1-using-the--s-option)
-- [Demo #2: running ChenServer using TCP](#demo-#2-running-chenserver-using-tcp)
-- [Demo #3: Using ChenServer with HTTP GET requests](#demo-#3-using-chenserver-with-http-get-requests)
+- [Demo #1: using the `-s` option](#demo-1-using-the--s-option)
+- [Demo #2: running ChenServer using TCP](#demo-2-running-chenserver-using-tcp)
+- [Demo #3: Using ChenServer with HTTP GET requests](#demo-3-using-chenserver-with-http-get-requests)
 - [Complete command reference](#complete-command-reference)
     - [`exit`](#exit)
     - [`history [pgn | alg]`](#history-pgn--alg)
