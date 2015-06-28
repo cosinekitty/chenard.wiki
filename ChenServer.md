@@ -104,7 +104,7 @@ You must use quotes around the command if it contains any spaces, as in the exam
 
 ## Demo #3: Using ChenServer with HTTP GET requests
 
-The `chenserver.exe` program will also respond to simple HTTP GET requests on the same port, with some limitations. This may be helpful for some programming languages in which it is easier to send HTTP GET requests than to perform low-level TCP port I/O. While `chenserver -p 1234` is running, try opening the following link in your web browser.
+The `chenserver.exe` program will also respond to simple HTTP GET requests on the same port, with some [[limitations|ChenServer_http_limitations]]. This may be helpful for some programming languages in which it is easier to send HTTP GET requests than to perform low-level TCP port I/O. While `chenserver -p 1234` is running, try opening the following link in your web browser.
 
     http://localhost:1234/status
 
