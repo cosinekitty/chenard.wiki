@@ -91,10 +91,16 @@ Now switch to the second command prompt window and enter the following command:
     Resolved host 'DEVBOX.local' = 127.0.0.1
     * rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 
+    C:\test&gt;<b>chenclient localhost 1234 "move e4"</b>
+    Resolved host 'DEVELOPER-PC.Orlando.local' = 127.0.0.1
+    OK 1
+
     C:\test&gt;
 </pre>
 
-The `chenclient.exe` program sends the `status` command to `chenserver.exe`, receives the response, prints it to the screen, and exits.  The `chenserver.exe` program will keep running.  You can try other commands from Demo #1.
+The `chenclient.exe` program sends the `status` command to `chenserver.exe`, receives the response, prints it to the screen, and exits.  The `chenserver.exe` program will keep running.  You can try other commands from Demo #1.  
+
+You must use quotes around the command if it contains any spaces, as in the example here with `move e4`.
 
 ## Demo #3: Using ChenServer with HTTP requests
 
