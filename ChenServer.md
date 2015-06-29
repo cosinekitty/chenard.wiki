@@ -4,13 +4,14 @@ ChenServer is written in C++ and runs on Windows. Building ChenServer requires V
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+**Table of Contents**
 
 - [Building the code](#building-the-code)
 - [Running ChenServer](#running-chenserver)
 - [Demo #1: using the `-s` option](#demo-1-using-the--s-option)
 - [Demo #2: running ChenServer using TCP](#demo-2-running-chenserver-using-tcp)
 - [Demo #3: Using ChenServer with HTTP GET requests](#demo-3-using-chenserver-with-http-get-requests)
+- [TCP client implementation details](#tcp-client-implementation-details)
 - [Complete command reference](#complete-command-reference)
     - [`exit`](#exit)
     - [`history [pgn | alg]`](#history-pgn--alg)
@@ -100,7 +101,6 @@ In the first window, enter the following command.
 
 </pre>
 
-
 Windows Firewall may pop up a box like the one shown below telling you that the program is trying to access a port.  If so, click the "Allow access" button.
 
 ![Windows Firewall](https://raw.githubusercontent.com/wiki/cosinekitty/chenard/image/windows_firewall.png)
@@ -136,6 +136,17 @@ Then try making a move:
     http://localhost:1234/move+e4
 
 Notice that in a URL, you have to escape each space character as a `+`.
+
+## TCP client implementation details
+
+The sample client source file [`main.cpp`](https://github.com/cosinekitty/chenard/blob/master/chenclient/main.cpp) illustrates the details of how a client program can communicate with ChenServer using TCP.  Here are the main points to understand:
+
+* The client opens a TCP socket to ChenServer for each command it wants to send.
+* The client writes the command to the socket as plain ASCII text **followed by a single newline character** (`'\n'` or `0x0d` or character 13, however you want to think of it). The newline is crucial so that ChenServer knows the command is complete.  Without it, both the server and your client program will get stuck!
+* The client then waits for a response. The response will also be an ASCII string terminated by a newline character. 
+* As soon as the client reads the newline character, it closes the socket.  The transaction is now complete.
+
+This sequence of steps is repeated for every command.
 
 ## Complete command reference
 
