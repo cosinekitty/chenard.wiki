@@ -52,6 +52,8 @@ Try opening a command prompt and running ``chenserver -s``.  You will see the pr
 
 The ``new`` command makes sure you are starting with a fresh chess game.  The ``status`` command shows an asterisk `*` (which means the game is in progress) followed by the current state of the chess board in [Forsyth–Edwards Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) (FEN).
 
+Here is a [FEN display tool](http://cosinekitty.com/chenard/fen/) you can use to transform FEN text into a graphical board display.
+
 You (or a program you write) can ask ChenServer for a list of all legal chess moves using the ``legal`` command:
 
 <pre>
@@ -259,7 +261,7 @@ Example:
 
 #### `status`
 
-Displays the current game status, followed by a space, followed by the game position expressed in [Forsyth–Edwards Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation).
+Displays the current game status, followed by a space, followed by the game position expressed in [Forsyth–Edwards Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) (FEN). Here is a [FEN display tool](http://cosinekitty.com/chenard/fen/) you can use to transform FEN text into a graphical board display.
 
 The game status is one of the following codes. (Note that these are the same codes used in a `[Result]` tag in a PGN file.)
 * `*` The game is still in progress (the game is not over).
