@@ -107,7 +107,7 @@ Windows Firewall may pop up a box like the one shown below telling you that the 
 
 You may need to adjust the port number `1234` if something is already using it on your machine.
 
-Now switch to the second command prompt window and enter the following command:
+Now switch to the second command prompt window and enter the following commands:
 
 <pre>
     C:\test&gt;<b>chenclient localhost 1234 "status"</b>
@@ -121,7 +121,7 @@ Now switch to the second command prompt window and enter the following command:
     C:\test&gt;
 </pre>
 
-The `chenclient.exe` program sends the `status` command to `chenserver.exe`, receives the response, prints it to the screen, and exits.  The `chenserver.exe` program will keep running.  You can try other commands from Demo #1.  
+In both cases, `chenclient.exe` program sends the command to `chenserver.exe`, receives the response, prints it to the screen, and exits. Meanwhile, the `chenserver.exe` program will keep running. You can try other commands from Demo #1.  
 
 You must use quotes around the command if it contains any spaces, as in the example here with `move e4`.
 
