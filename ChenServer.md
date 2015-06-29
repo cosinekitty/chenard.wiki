@@ -221,11 +221,11 @@ Makes zero or moves on the chess board.  Each move may be specified in either PG
 
 This command guarantees an "all or nothing" approach.  If any move in the sequence is illegal or invalid, an error message will be printed and the board will not be changed:  the board will remain in the same state it was before the `move` command was received.  If the entire sequence of moves is legal, all the moves are made in the specified order on the board.  In this case the output will be the word `OK`, then a space, followed by the number of moves that were made as a decimal number.
 
-To castle king-side, you can either algebraically indicate the king moving two squares toward the rook (`e1g1` for White, `e8g8` for Black) or you can use PGN notation `O-O` (capital letter O, not zero).
+To **castle king-side**, you can either algebraically indicate the king moving two squares toward the rook (`e1g1` for White, `e8g8` for Black) or you can use PGN notation `O-O` (capital letter O, not zero).
 
-To castle queen-side, use algebraic notation (`e1c1` for White, `e8c8` for Black) or the PGN notation `O-O-O`.
+To **castle queen-side**, use algebraic notation (`e1c1` for White, `e8c8` for Black) or the PGN notation `O-O-O`.
 
-To promote a pawn using algebraic notation, use the source and destination square followed by one of the following four letters to indicate which piece to promote it to:
+To **promote a pawn** using algebraic notation, use the source and destination square followed by one of the following four letters to indicate which piece to promote it to:
 * `q` for queen
 * `r` for rook
 * `b` for bishop
@@ -233,7 +233,7 @@ To promote a pawn using algebraic notation, use the source and destination squar
 
 For example, `e7e8q` will move a pawn from e7 to e8 and promote it to a queen.  The equivalent PGN notation for this move is `e8=Q`.
 
-To capture [_en passant_](https://en.wikipedia.org/wiki/En_passant) using algebraic notation, just indicate the source and destination squares of the capturing pawn.  For example, if Black has just moved a pawn two squares from d7 to d5, and White has a pawn at e5, White may capture Black's pawn by playing `e5d4` (algebraic) or `exd4` (PGN).  In either format, ChenServer understands that the Black pawn at d5 is to be removed from the board, even though the target square is d4.
+To **capture [_en passant_](https://en.wikipedia.org/wiki/En_passant)** using algebraic notation, just indicate the source and destination squares of the capturing pawn.  For example, if Black has just moved a pawn two squares from d7 to d5, and White has a pawn at e5, White may capture Black's pawn by playing `e5d4` (algebraic) or `exd4` (PGN).  In either format, ChenServer understands that the Black pawn at d5 is to be removed from the board, even though the target square is d4.
 
 When using PGN to submit a move that causes check, the suffix `+` is optional. Likewise, `#` is optional for any move that causes checkmate. The move will be recognized and accepted with or without these suffixes.
 
