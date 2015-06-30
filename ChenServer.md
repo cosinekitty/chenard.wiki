@@ -26,7 +26,7 @@ ChenServer is written in C++ and runs on Windows or Linux. The client software m
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## Building the code
-To build ChenServer, clone the [[Chenard repository|https://github.com/cosinekitty/chenard/]] from Github.
+To build ChenServer, first clone the [[Chenard repository|https://github.com/cosinekitty/chenard/]] from Github. Make note of the directory where you cloned it, then follow the instructions below based on your operating system:
 
 * **Windows**: Use Visual Studio 2013 to open the solution file `chenard.sln`. For best performance, choose Build / Configuration Manager, select Release from the "Active solution configuration" pulldown, then Close.  Chose Build / Rebuild Solution.  When you are finished, there will be a directory called `Release` inside the directory where you cloned the Chenard repository. It will contain the executable `chenserver.exe`.  It is a good idea to copy `chenserver.exe` to some other directory where you can run it.
 
