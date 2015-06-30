@@ -1,6 +1,6 @@
 ChenServer is a version of the [[Chenard|Home]] chess engine that enables programmers to add chess functionality to any client software that can communicate using a TCP socket. It is designed for simplicity, consistency, and ease of implementation for developers who want to write a chess-related program. ChenServer knows everything about the rules of chess, and even how to play chess, so your program doesn't need to!
 
-ChenServer is written in C++ and runs on Windows or Linux. The client software may use ChenServer by sending an HTTP GET request, or via a terse TCP command terminated by a single newline character. The protocol is fully documented here.
+ChenServer is written in C++ and runs on Windows, Linux, or Mac OS X. The client software may use ChenServer by sending an HTTP GET request, or via a terse TCP command terminated by a single newline character. The protocol is fully documented here.
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -30,7 +30,7 @@ To build ChenServer, first clone the [[Chenard repository|https://github.com/cos
 
 * **Windows**: Use Visual Studio 2013 to open the solution file `chenard.sln`. For best performance, choose Build / Configuration Manager, select Release from the "Active solution configuration" pulldown, then Close.  Chose Build / Rebuild Solution.  When you are finished, there will be a directory called `Release` inside the directory where you cloned the Chenard repository. It will contain the executable `chenserver.exe`.  It is a good idea to copy `chenserver.exe` to some other directory where you can run it.
 
-* **Linux**: You will need a fairly recent version of `g++` that supports C++11. Use `cd` to change into the directory where you cloned the Chenard Git repository and use the `build` script under the `chenserver` and `chenclient` directories. Executables (also called `chenserver` and `chenclient`) will be created in the respective directories.  Example:
+* **Linux** or **Mac OS X**: You will need a fairly recent version of `g++` that supports C++11. Use `cd` to change into the directory where you cloned the Chenard Git repository and use the `build` script under the `chenserver` and `chenclient` directories. Executables (also called `chenserver` and `chenclient`) will be created in the respective directories.  Example:
 ````
     sudo apt-get install build-essential g++   # if needed
     cd chenserver
@@ -122,11 +122,9 @@ Now switch to the second command prompt window and enter the following commands:
 
 <pre>
     C:\test&gt;<b>chenclient localhost 1234 "status"</b>
-    Resolved host 'DEVBOX.local' = 127.0.0.1
     * rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 
     C:\test&gt;<b>chenclient localhost 1234 "move e4"</b>
-    Resolved host 'DEVBOX.local' = 127.0.0.1
     OK 1
 
     C:\test&gt;
